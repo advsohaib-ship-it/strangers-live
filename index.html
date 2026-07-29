@@ -2,74 +2,53 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>STRANGERS • Live Video Space</title>
     <style>
-        :root { --bg: #070a12; --card: #0f172a; --border: #1e293b; --accent: #38bdf8; --success: #34d399; --danger: #f87171; --txt: #f1f5f9; --mut: #94a3b8; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--txt); display: flex; flex-direction: column; min-height: 100vh; padding: 15px; }
-        header { text-align: center; margin-bottom: 15px; }
-        h1 { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; color: var(--accent); text-transform: uppercase; text-shadow: 0 0 20px rgba(56,189,248,0.25); }
-        .grid { display: grid; grid-template-columns: 1fr 320px; gap: 15px; max-width: 1350px; margin: 0 auto; width: 100%; }
-        @media(max-width: 968px) { .grid { grid-template-columns: 1fr; } }
-        .main-stage { display: flex; flex-direction: column; gap: 15px; }
-        .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--card); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
-        @media(max-width: 560px) { .video-grid { grid-template-columns: 1fr; } }
-        .video-wrap { position: relative; background: #000; border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--border); }
-        video { width: 100%; height: 100%; object-fit: cover; }
-        .flipped { transform: scaleX(-1); }
-        .v-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(15, 23, 42, .8); padding: 3px 8px; border-radius: 4px; font-size: .7rem; font-weight: 600; color: var(--accent); z-index: 10; }
-        .setup-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-        .chat-panel { background: var(--card); border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; height: 520px; }
-        @media(max-width: 968px) { .chat-panel { height: 400px; } }
-        .chat-header { padding: 12px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: .9rem; display: flex; justify-content: space-between; align-items: center; }
-        .chat-logs { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #0b0f19; }
-        .msg { max-width: 85%; padding: 6px 10px; border-radius: 8px; font-size: .8rem; line-height: 1.4; word-break: break-all; }
-        .msg-stranger { background: var(--border); align-self: flex-start; }
-        .msg-me { background: var(--accent); color: #0f172a; align-self: flex-end; }
-        .msg-sys { background: rgba(56, 189, 248, .08); color: var(--accent); align-self: center; font-size: .7rem; text-align: center; max-width: 100%; }
-        .chat-input-bar { padding: 10px; border-top: 1px solid var(--border); display: flex; gap: 6px; }
-        #chat-in { flex: 1; }
-        .btn { background: var(--border); color: var(--txt); border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: .8rem; }
-        .btn-accent { background: var(--accent); color: #0f172a; }
-        .btn-success { background: var(--success); color: #0f172a; }
-        .btn-danger { background: var(--danger); color: #0f172a; }
-        .btn:disabled { opacity: .3; cursor: not-allowed; }
-        input[type="text"] { background: #0b0f19; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; color: var(--txt); font-size: .85rem; }
-        input[type="text"]:focus { outline: none; border-color: var(--accent); }
+        :root{--bg:#070a12;--card:#0f172a;--border:#1e293b;--accent:#38bdf8;--success:#34d399;--danger:#f87171;--txt:#f1f5f9;--mut:#94a3b8}*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{background:var(--bg);color:var(--txt);display:flex;flex-direction:column;min-height:100vh;padding:15px}h1{text-align:center;font-size:2.2rem;font-weight:900;color:var(--accent);margin-bottom:15px;text-transform:uppercase}.grid{display:grid;grid-template-columns:1fr 320px;gap:15px;max-width:1350px;margin:0 auto;width:100%}@media(max-width:968px){.grid{grid-template-columns:1fr}}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card);padding:12px;border-radius:8px;border:1px solid var(--border)}@media(max-width:560px){.video-grid{grid-template-columns:1fr}}.video-wrap{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border)}video{width:100%;height:100%;object-fit:cover}.flipped{transform:scaleX(-1)}.blurred{filter:blur(25px)}.v-tag{position:absolute;bottom:8px;left:8px;background:rgba(15,23,42,.8);padding:3px 8px;border-radius:4px;font-size:.7rem;color:var(--accent);z-index:10}.setup-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px}.chat-panel{background:var(--card);border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;height:520px}@media(max-width:968px){.chat-panel{height:400px}}.chat-logs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#0b0f19}.msg{max-width:85%;padding:6px 10px;border-radius:8px;font-size:.8rem;line-height:1.4}.msg-stranger{background:var(--border);align-self:flex-start}.msg-me{background:var(--accent);color:#0f172a;align-self:flex-end}.msg-sys{background:rgba(56,189,248,.08);color:var(--accent);align-self:center;font-size:.7rem}.chat-input-bar{padding:10px;border-top:1px solid var(--border);display:flex;gap:6px}.btn{background:var(--border);color:var(--txt);border:none;padding:10px 14px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.8rem}.btn-accent{background:var(--accent);color:#0f172a}.btn-success{background:var(--success);color:#0f172a}.btn-danger{background:var(--danger);color:#0f172a}.btn:disabled{opacity:.3;cursor:not-allowed}input[type="text"]{background:#0b0f19;border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--txt);font-size:.85rem}#remote-container:fullscreen .fs-hud,#remote-container:-webkit-full-screen .fs-hud{display:flex!important}.fs-hud{display:none;position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.85);padding:10px;border-radius:30px;gap:10px;z-index:99999}
     </style>
 </head>
 <body>
-    <header><h1>🔥 STRANGERS 🔥</h1></header>
-    <div class="grid" style="margin-bottom:15px;">
-        <div class="setup-box" style="grid-column:1/-1; width:100%;">
-            <label style="font-size:0.85rem; font-weight:600; color:var(--accent);">Nickname:</label>
-            <input type="text" id="username-in" placeholder="Handle..." value="Stranger">
-            <button class="btn btn-accent" id="start-av">🎥 Access Media & Go Online</button>
-            <button class="btn btn-success" id="find-match" disabled>⚡ Connect to Stranger</button>
-            <button class="btn btn-danger" id="disconnect-btn" disabled>🛑 Next / Disconnect</button>
+    <h1>🔥 STRANGERS 🔥</h1>
+    <div class="grid">
+        <div class="setup-box" style="grid-column:1/-1;width:100%">
+            <input type="text" id="username-in" placeholder="Handle" value="Stranger">
+            <button class="btn btn-accent" id="start-av">🎥 Access Media</button>
+            <button class="btn btn-success" id="find-match" disabled>⚡ Connect</button>
+            <button class="btn btn-danger" id="disconnect-btn" disabled>🛑 Next</button>
+            <label style="font-size:0.8rem;cursor:pointer"><input type="checkbox" id="blur-toggle">🔓 Privacy Blur</label>
         </div>
     </div>
     <div class="grid">
-        <div class="main-stage">
+        <div>
             <div class="video-grid">
                 <div class="video-wrap">
                     <video id="local-v" autoplay playsinline muted class="flipped"></video>
                     <div class="v-tag" id="local-tag">You: Standby</div>
                 </div>
-                <div class="video-wrap">
+                <div class="video-wrap" id="remote-container">
                     <video id="remote-v" autoplay playsinline></video>
                     <div class="v-tag" id="stranger-status">Stranger: Disconnected</div>
+                    <div class="fs-hud">
+                        <button class="btn btn-danger" id="fs-next">🛑 Next</button>
+                        <button class="btn" id="fs-mute">🎙️ Mute</button>
+                        <button class="btn" id="fs-exit">📉 Exit</button>
+                    </div>
                 </div>
+            </div>
+            <div style="background:var(--card);padding:12px;border-radius:8px;margin-top:15px;display:flex;gap:8px;justify-content:center">
+                <button class="btn" id="mute-audio" disabled>🎙️ Mute Mic</button>
+                <button class="btn" id="kill-video" disabled>🚫 Stop Cam</button>
+                <button class="btn btn-accent" id="trigger-fs" disabled>📺 Full Screen</button>
             </div>
         </div>
         <div class="chat-panel">
-            <div class="chat-header">
+            <div style="padding:12px;border-bottom:1px solid var(--border);font-weight:700;font-size:.9rem;display:flex;justify-content:space-between">
                 <span>💬 Live Room Log</span>
-                <span style="color:var(--mut); font-size:.75rem;" id="net-state">OFFLINE</span>
+                <span id="net-state" style="color:var(--mut)">OFFLINE</span>
             </div>
             <div class="chat-logs" id="chat-box">
-                <div class="msg msg-sys">System: Choose a handle and connect media to start matchmaking framework.</div>
+                <div class="msg msg-sys">System: Choose a handle and connect media.</div>
             </div>
             <div class="chat-input-bar">
                 <input type="text" id="chat-in" placeholder="Type message..." disabled>
@@ -77,153 +56,108 @@
             </div>
         </div>
     </div>
-    <script>
-        const $ = (id) => document.getElementById(id);
-        let stream = null, pc = null, dc = null, myName = "Stranger", targetRoom = null, pollInterval = null, role = null;
-        
-        // IMPORTANT: Put your Firebase database URL here between quotes (No trailing slash)
-        const FB_DB_URL = "https://strangers-live-default-rtdb.firebaseio.com/";
-        const cfg = { iceServers: [{ urls: 'stun:://google.com' }, { urls: 'stun:://google.com' }] };
+<script>
+const $=(id)=>document.getElementById(id);let stream=null,pc=null,dc=null,myName="Stranger",targetRoom=null,pollInterval=null,role=null;
+// IMPORTANT: Put your Firebase database URL here between quotes (No trailing slash)
+const FB_DB_URL="https://strangers-live-default-rtdb.firebaseio.com/",cfg={iceServers:[{urls:'stun:://google.com'},{urls:'stun:://google.com'}]};
+const log=(t,s="sys")=>{const m=document.createElement('div');m.className=`msg msg-${s}`;m.textContent=(s==="sys"?"System: ":"")+t;$('chat-box').appendChild(m);$('chat-box').scrollTop=$('chat-box').scrollHeight};
 
-        const log = (t, s = "sys") => {
-            const m = document.createElement('div');
-            m.className = `msg msg-${s}`;
-            m.textContent = (s === "sys" ? "System: " : "") + t;
-            $('chat-box').appendChild(m);
-            $('chat-box').scrollTop = $('chat-box').scrollHeight;
-        };
+$('start-av').onclick=async()=>{
+    myName=$('username-in').value.trim()||"Stranger";$('username-in').disabled=true;
+    try{
+        if(stream)stream.getTracks().forEach(t=>t.stop());
+        stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:true});
+        $('local-v').srcObject=stream;$('local-tag').textContent=`${myName} (You)`;
+        $('start-av').disabled=true;$('find-match').disabled=$('trigger-fs').disabled=$('mute-audio').disabled=$('kill-video').disabled=false;
+        log("Media connected.");
+    }catch(e){log("Hardware Error.");$('username-in').disabled=false}
+};
 
-        $('start-av').onclick = async () => {
-            myName = $('username-in').value.trim() || "Stranger";
-            $('username-in').disabled = true;
-            try {
-                if (stream) { stream.getTracks().forEach(t => t.stop()); }
-                stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: true });
-                $('local-v').srcObject = stream;
-                $('local-tag').textContent = `${myName} (You)`;
-                $('start-av').disabled = true;
-                $('find-match').disabled = false;
-                log("Media hardware mapping established successfully.");
-            } catch (e) {
-                log("Hardware Error: Access denied or camera missing.");
-                $('username-in').disabled = false;
-            }
-        };
-        function initP2P() {
-            if (pc) { pc.close(); pc = null; }
-            pc = new RTCPeerConnection(cfg);
-            if (stream) { stream.getTracks().forEach(t => pc.addTrack(t, stream)); }
-            
-            pc.ontrack = (e) => {
-                if (e.streams && e.streams[0]) {
-                    if ($('remote-v').srcObject !== e.streams[0]) {
-                        $('remote-v').srcObject = e.streams[0];
-                        $('stranger-status').textContent = "Stranger: Connected Live";
-                        $('stranger-status').style.color = "var(--success)";
-                    }
+$('blur-toggle').onchange=()=>{$('local-v').classList.toggle('blurred',$('blur-toggle').checked)};
+let isMicMuted=false,isCamOff=false;
+const toggleMic=()=>{if(!stream)return;isMicMuted=!isMicMuted;stream.getAudioTracks().forEach(t=>t.enabled=!isMicMuted);$('mute-audio').textContent=$('fs-mute').textContent=isMicMuted?"🔊 Unmute Mic":"🎙️ Mute Mic";$('mute-audio').classList.toggle('btn-danger',isMicMuted)};
+$('mute-audio').onclick=toggleMic;$('fs-mute').onclick=toggleMic;
+$('kill-video').onclick=()=>{if(!stream)return;isCamOff=!isCamOff;stream.getVideoTracks().forEach(t=>t.enabled=!isCamOff);$('kill-video').textContent=isCamOff?"🎥 Start Cam":"🚫 Stop Cam";$('kill-video').classList.toggle('btn-danger',isCamOff)};
+
+function initP2P(){
+    if(pc)pc.close();pc=new RTCPeerConnection(cfg);
+    if(stream)stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+    pc.ontrack=(e)=>{
+        if(e.streams&&e.streams[0]&&$('remote-v').srcObject!==e.streams[0]){
+            $('remote-v').srcObject=e.streams[0];
+            $('stranger-status').textContent="Stranger: Connected Live";
+            $('stranger-status').style.color="var(--success)";
+        }
+    };
+    pc.onconnectionstatechange=()=>{
+        if(pc.connectionState==='connected'){
+            $('net-state').textContent="P2P CONNECTED";$('net-state').style.color="var(--success)";$('disconnect-btn').disabled=false;
+            if(pollInterval){clearInterval(pollInterval);pollInterval=null}
+            if(role==="host")fetch(`${FB_DB_URL}/queue.json`,{method:'DELETE'});
+        }
+        if(pc.connectionState==='disconnected'||pc.connectionState==='failed'||pc.connectionState==='closed')handleDC();
+    }
+}
+
+const triggerMatch=async()=>{
+    if(!stream)return;$('find-match').disabled=true;log("Scanning queue...");initP2P();
+    try{
+        const res=await fetch(`${FB_DB_URL}/queue.json`);const q=await res.json();
+        if(!q){
+            role="host";targetRoom="room_"+Math.floor(Math.random()*100000);dc=pc.createDataChannel("chat");bindDC(dc);
+            pc.onicecandidate=async(e)=>{
+                if(!e.candidate){
+                    await fetch(`${FB_DB_URL}/queue.json`,{method:'PUT',body:JSON.stringify({room:targetRoom,offer:JSON.stringify(pc.localDescription),name:myName})});
+                    pollInterval=setInterval(async()=>{
+                        const r=await fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`);const d=await r.json();
+                        if(d&&d.answer){
+                            clearInterval(pollInterval);pollInterval=null;
+                            await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(d.answer)));
+                            $('stranger-status').textContent=`${d.name}: Connected`;log("Handshake finalized.");
+                        }
+                    },2000);
                 }
             };
-
-            pc.onconnectionstatechange = () => {
-                if (pc.connectionState === 'connected') {
-                    $('net-state').textContent = "P2P CONNECTED";
-                    $('net-state').style.color = "var(--success)";
-                    $('disconnect-btn').disabled = false;
-                    if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-                    if (role === "host") { fetch(`${FB_DB_URL}/queue.json`, { method: 'DELETE' }); }
-                }
-                if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed' || pc.connectionState === 'closed') {
-                    handleDC();
+            await pc.setLocalDescription(await pc.createOffer());
+        }else{
+            role="joiner";targetRoom=q.room;$('stranger-status').textContent=`${q.name}: Handshaking...`;
+            pc.ondatachannel=(e)=>{dc=e.channel;bindDC(dc)};
+            await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(q.offer)));
+            await pc.setLocalDescription(await pc.createAnswer());
+            pc.onicecandidate=async(e)=>{
+                if(!e.candidate){
+                    await fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`,{method:'PUT',body:JSON.stringify({answer:JSON.stringify(pc.localDescription),name:myName})});
+                    await fetch(`${FB_DB_URL}/queue.json`,{method:'DELETE'});log("Handshake routed.");
                 }
             };
         }
+    }catch(e){log("Network error.");$('find-match').disabled=false}
+};
 
-        const triggerMatch = async () => {
-            if (!stream) return;
-            $('find-match').disabled = true;
-            log("Scanning remote queue nodes...");
-            initP2P();
-            try {
-                const res = await fetch(`${FB_DB_URL}/queue.json`);
-                const q = await res.json();
-                if (!q) {
-                    role = "host";
-                    targetRoom = "room_" + Math.floor(Math.random() * 100000);
-                    dc = pc.createDataChannel("chat");
-                    bindDC(dc);
-                    pc.onicecandidate = async (e) => {
-                        if (!e.candidate) {
-                            await fetch(`${FB_DB_URL}/queue.json`, { method: 'PUT', body: JSON.stringify({ room: targetRoom, offer: JSON.stringify(pc.localDescription), name: myName }) });
-                            log("Waiting inside the cloud queue for a stranger...");
-                            pollInterval = setInterval(async () => {
-                                const r = await fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`);
-                                const d = await r.json();
-                                if (d && d.answer) {
-                                    clearInterval(pollInterval); pollInterval = null;
-                                    await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(d.answer)));
-                                    $('stranger-status').textContent = `${d.name}: Connected`;
-                                    log(`Handshake finalized. Remote client synced.`);
-                                }
-                            }, 2000);
-                        }
-                    };
-                    await pc.setLocalDescription(await pc.createOffer());
-                } else {
-                    role = "joiner";
-                    targetRoom = q.room;
-                    $('stranger-status').textContent = `${q.name}: Handshaking...`;
-                    pc.ondatachannel = (e) => { dc = e.channel; bindDC(dc); };
-                    await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(q.offer)));
-                    await pc.setLocalDescription(await pc.createAnswer());
-                    pc.onicecandidate = async (e) => {
-                        if (!e.candidate) {
-                            await fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`, { method: 'PUT', body: JSON.stringify({ answer: JSON.stringify(pc.localDescription), name: myName }) });
-                            await fetch(`${FB_DB_URL}/queue.json`, { method: 'DELETE' });
-                            log("Secure handshake routed.");
-                        }
-                    };
-                }
-            } catch (e) {
-                log("Network pipeline mapping broken.");
-                $('find-match').disabled = false;
-            }
-        };
+$('find-match').onclick=triggerMatch;
+function bindDC(c){
+    c.onopen=()=>{$('chat-in').disabled=$('chat-send').disabled=false;log("Chat Pipe Open.")};
+    c.onmessage=(e)=>log(e.data,"stranger");
+}
 
-        $('find-match').onclick = triggerMatch;
+const send=()=>{
+    const v=$('chat-in').value.trim();if(!v||!dc||dc.readyState!=="open")return;
+    dc.send(v);log(v,"me");$('chat-in').value="";
+};
+$('chat-send').onclick=send;$('chat-in').onkeydown=(e)=>{if(e.key==='Enter')send()};
+$('disconnect-btn').onclick=async()=>{handleDC();setTimeout(triggerMatch,500)};$('fs-next').onclick=async()=>{handleDC();setTimeout(triggerMatch,500)};
 
-        function bindDC(c) {
-            c.onopen = () => { $('chat-in').disabled = $('chat-send').disabled = false; log("P2P text transmission pipe open."); };
-            c.onmessage = (e) => { log(e.data, "stranger"); };
-        }
+function handleDC(){
+    if(pollInterval){clearInterval(pollInterval);pollInterval=null}
+    if(targetRoom){fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`,{method:'DELETE'}).catch(()=>{});if(role==="host")fetch(`${FB_DB_URL}/queue.json`,{method:'DELETE'}).catch(()=>{})}
+    if(dc){dc.close();dc=null}if(pc){pc.close();pc=null}$('remote-v').srcObject=null;
+    $('chat-in').disabled=$('chat-send').disabled=$('disconnect-btn').disabled=true;$('find-match').disabled=false;
+    $('stranger-status').textContent="Stranger: Disconnected";$('stranger-status').style.color="var(--mut)";
+    $('net-state').textContent="OFFLINE";$('net-state').style.color="var(--mut)";log("Disconnected.");
+}
 
-        const send = () => {
-            const v = $('chat-in').value.trim();
-            if (!v || !dc || dc.readyState !== "open") return;
-            dc.send(v); log(v, "me"); $('chat-in').value = "";
-        };
-        $('chat-send').onclick = send;
-        $('chat-in').onkeydown = (e) => { if (e.key === 'Enter') send(); };
-
-        const nextStranger = async () => { handleDC(); setTimeout(() => { triggerMatch(); }, 500); };
-        $('disconnect-btn').onclick = nextStranger;
-
-        function handleDC() {
-            if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-            if (targetRoom) {
-                fetch(`${FB_DB_URL}/rooms/${targetRoom}.json`, { method: 'DELETE' }).catch(()=>{});
-                if (role === "host") fetch(`${FB_DB_URL}/queue.json`, { method: 'DELETE' }).catch(()=>{});
-            }
-            if (dc) { dc.close(); dc = null; }
-            if (pc) { pc.close(); pc = null; }
-            $('remote-v').srcObject = null;
-            $('chat-in').disabled = $('chat-send').disabled = $('disconnect-btn').disabled = true;
-            $('find-match').disabled = false;
-            $('stranger-status').textContent = "Stranger: Disconnected";
-            $('stranger-status').style.color = "var(--mut)";
-            $('net-state').textContent = "OFFLINE";
-            $('net-state').style.color = "var(--mut)";
-            log("Session disconnected.");
-        }
-    </script>
+const openFS=()=>{const c=$('remote-container');if(c.requestFullscreen)c.requestFullscreen();else if(c.webkitRequestFullscreen)c.webkitRequestFullscreen()};
+$('trigger-fs').onclick=openFS;$('remote-v').ondblclick=openFS;$('fs-exit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()};
+</script>
 </body>
 </html>
